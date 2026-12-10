@@ -3,10 +3,113 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Cinderhaven: Cradle of the Falling Suns. A space game of ships, factions and a cut-off region of the galaxy.">
 <title>Cinderhaven: Cradle of the Falling Suns</title>
+<style>
+  :root {
+    --bg: #0d0b0a;
+    --panel: rgba(28, 22, 18, 0.72);
+    --line: rgba(230, 150, 80, 0.28);
+    --ember: #e8894a;
+    --ash: #d9cfc4;
+    --dim: #948a80;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ash);
+    font-family: "Segoe UI", system-ui, sans-serif; line-height: 1.6; }
+  a { color: var(--ember); }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+  header.hero {
+    min-height: 88vh; display: flex; flex-direction: column; justify-content: center;
+    background:
+      radial-gradient(ellipse at 70% 30%, rgba(232, 137, 74, 0.22), transparent 60%),
+      radial-gradient(ellipse at 20% 80%, rgba(120, 40, 20, 0.35), transparent 55%),
+      var(--bg);
+    text-align: center; padding: 64px 24px;
+  }
+  .eyebrow { letter-spacing: 0.3em; text-transform: uppercase; color: var(--ember); font-size: 13px; }
+  h1 { font-size: clamp(44px, 8vw, 88px); margin: 12px 0 8px; font-weight: 700;
+    color: #f4ece3; letter-spacing: 0.02em; }
+  .tagline { font-size: clamp(18px, 2.4vw, 24px); color: var(--dim); margin: 0 0 32px; }
+  .soon { display: inline-block; border: 1px solid var(--line); border-radius: 999px;
+    padding: 10px 22px; background: var(--panel); color: var(--ash); font-size: 15px; }
+
+  section { padding: 72px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 30px; color: #f4ece3; margin: 0 0 16px; font-weight: 600; }
+  p { margin: 0 0 16px; color: var(--ash); max-width: 720px; }
+  .lede { font-size: 19px; }
+
+  .factions { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 28px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 22px 22px 20px; }
+  .card h3 { margin: 0 0 6px; font-size: 18px; color: var(--ember); font-weight: 600; }
+  .card p { margin: 0; font-size: 15px; color: var(--dim); }
+
+  footer { border-top: 1px solid var(--line); padding: 32px 0; color: var(--dim); font-size: 14px; text-align: center; }
+</style>
 </head>
 <body>
-<h1>Cinderhaven</h1>
-<p>Cradle of the Falling Suns. Coming soon.</p>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">A game of ships and sundered worlds</div>
+    <h1>Cinderhaven</h1>
+    <p class="tagline">Cradle of the Falling Suns</p>
+    <span class="soon">Coming soon</span>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>A region cut off from Earth</h2>
+    <p class="lede">The Fallen Sun is Sol, and the region around it is the Cradle. Contact with Earth was lost long ago. The worlds that remain are shaped by old pacts, old machines, and factions that want what the others have.</p>
+    <p>Command a ship, board rivals, trade, fight, and carve out a place for yourself among them.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>The factions</h2>
+    <p>Each one wants something different from the Cradle, and none of them trust each other.</p>
+    <div class="factions">
+      <div class="card">
+        <h3>The Concordat</h3>
+        <p>Independent worlds bound by an old founding pact, with old pre-break technology.</p>
+      </div>
+      <div class="card">
+        <h3>Sanctum Silentium</h3>
+        <p>A church that believes God fell silent to save the faithful, and waits for the silence to end.</p>
+      </div>
+      <div class="card">
+        <h3>Axion</h3>
+        <p>Rival corporations racing for the technological lead, and ruthless toward anyone in the way.</p>
+      </div>
+      <div class="card">
+        <h3>The Hollis Protectorate</h3>
+        <p>Fuel and salvage power, built on harvesting the deep clouds of a gas giant.</p>
+      </div>
+      <div class="card">
+        <h3>The Corsair Compact</h3>
+        <p>A pact of pirate warlords. Kill the head of it and the pirates turn on each other.</p>
+      </div>
+      <div class="card">
+        <h3>The Terran Authority</h3>
+        <p>An old Earth AI still following its last order: survey and prepare the Cradle for colonists who never came.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Stay in touch</h2>
+    <p>Follow development and news here. More details, screenshots and a release date will be posted as they are ready.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Cinderhaven: Cradle of the Falling Suns</div>
+</footer>
+
 </body>
 </html>
