@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The development plan for Cinderhaven: Cradle of the Falling Suns: what the game is, what is built, and what is next.">
+<title>Game plan · Cinderhaven</title>
+<style>
+  :root {
+    --bg: #0d0b0a;
+    --panel: rgba(28, 22, 18, 0.72);
+    --line: rgba(230, 150, 80, 0.28);
+    --ember: #e8894a;
+    --ash: #d9cfc4;
+    --dim: #948a80;
+    --done: #7fb37a;
+    --wip: #e8c14a;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ash);
+    font-family: "Segoe UI", system-ui, sans-serif; line-height: 1.6; }
+  a { color: var(--ember); }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+  nav { border-bottom: 1px solid var(--line); padding: 18px 0; }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; }
+  nav .brand { color: #f4ece3; text-decoration: none; font-weight: 600; letter-spacing: 0.02em; }
+  nav .links a { margin-left: 18px; color: var(--dim); text-decoration: none; font-size: 15px; }
+  nav .links a.current { color: var(--ember); }
+
+  header.intro { padding: 72px 0 40px; }
+  .eyebrow { letter-spacing: 0.3em; text-transform: uppercase; color: var(--ember); font-size: 13px; }
+  h1 { font-size: clamp(36px, 6vw, 60px); margin: 10px 0 12px; color: #f4ece3; font-weight: 700; }
+  .lede { font-size: 19px; color: var(--ash); max-width: 720px; }
+
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 28px; color: #f4ece3; margin: 0 0 14px; font-weight: 600; }
+  h3 { font-size: 19px; color: var(--ember); margin: 26px 0 8px; font-weight: 600; }
+  p { margin: 0 0 14px; max-width: 760px; }
+  ul { margin: 0 0 14px; padding-left: 20px; max-width: 760px; }
+  li { margin-bottom: 6px; }
+  .muted { color: var(--dim); font-size: 15px; }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 18px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; }
+  .card h3 { margin-top: 0; }
+  .card p, .card li { font-size: 15px; color: var(--dim); }
+
+  .phases { display: grid; gap: 16px; margin-top: 18px; }
+  .phase { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 20px 24px; }
+  .phase .tag { display: inline-block; font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); margin-bottom: 8px; }
+  .tag.done { color: var(--done); border-color: rgba(127, 179, 122, 0.5); }
+  .tag.wip { color: var(--wip); border-color: rgba(232, 193, 74, 0.5); }
+  .tag.next { color: var(--ash); }
+  .phase h3 { margin-top: 6px; }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 14px; max-width: 760px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); font-size: 15px; vertical-align: top; }
+  th { color: var(--ember); font-weight: 600; }
+
+  .refs a { display: inline-block; margin: 0 14px 10px 0; }
+  footer { border-top: 1px solid var(--line); padding: 32px 0; color: var(--dim); font-size: 14px; text-align: center; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="./">Cinderhaven</a>
+    <div class="links">
+      <a href="./">Home</a>
+      <a class="current" href="plan.html">Game plan</a>
+    </div>
+  </div>
+</nav>
+
+<header class="intro">
+  <div class="wrap">
+    <div class="eyebrow">Development plan</div>
+    <h1>Cinderhaven: Cradle of the Falling Suns</h1>
+    <p class="lede">A space game of ships, factions and a region cut off from Earth. This page covers what the game is, what is already built, what comes next, and how we plan to get it to players. Dates are targets, not promises.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>What the game is</h2>
+    <p>You run a ship in the Cradle: a stretch of space where Earth's contact has been lost and the worlds that remain are shaped by old pacts, old machines and factions that want what the others have. You fly, trade, fight, board other ships and build your own. Your choices push the sector toward one of several futures.</p>
+    <div class="cards">
+      <div class="card">
+        <h3>Build your ship</h3>
+        <p>Ships are made of blocks. Rooms, decks, weapons, shields and plating are placed by hand, and each piece matters in a fight.</p>
+      </div>
+      <div class="card">
+        <h3>Fight like a fleet</h3>
+        <p>Tactical combat with flux, shields and damage that shows on the hull. Captains give orders, and ships can be boarded or captured.</p>
+      </div>
+      <div class="card">
+        <h3>Live on the ship</h3>
+        <p>Crew with roles, skills and needs. Life support, air, hunger and repairs all run in the simulation.</p>
+      </div>
+      <div class="card">
+        <h3>Explore the Cradle</h3>
+        <p>A sector map with stations, worlds, encounters and factions that remember what you did.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Factions</h2>
+    <p>Each faction wants something different, and none of them fully trust each other.</p>
+    <ul>
+      <li><strong>The Concordat:</strong> independent worlds bound by an old founding pact, with strong pre-break technology.</li>
+      <li><strong>Sanctum Silentium:</strong> a church that believes God fell silent to save the faithful, and waits for the silence to end.</li>
+      <li><strong>Axion:</strong> rival corporations racing for the technological lead.</li>
+      <li><strong>The Hollis Protectorate:</strong> fuel and salvage power, built on harvesting the deep clouds of a gas giant.</li>
+      <li><strong>The Corsair Compact:</strong> a pact of pirate warlords, which breaks apart when its head is killed.</li>
+      <li><strong>The Terran Authority:</strong> old Earth machines still carrying out their last order: survey and prepare the Cradle for colonists who never came.</li>
+      <li><strong>The Shroud:</strong> a self-learning AI born from Axion's secret Project Lattice.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Where the game stands</h2>
+    <p class="muted">Status from the engine plan. Items marked in progress are being built now.</p>
+    <table>
+      <thead>
+        <tr><th>Area</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Simulation kernel (entities, stats, triggers, tables)</td><td>Done</td></tr>
+        <tr><td>Platform, window, input and fixed-step loop</td><td>Done</td></tr>
+        <tr><td>2D graphics and the pixel-art pipeline</td><td>Done</td></tr>
+        <tr><td>Ships as block grids, construction and damage</td><td>Started</td></tr>
+        <tr><td>Crew AI and life support</td><td>In progress</td></tr>
+        <tr><td>Captain and tactical combat</td><td>In progress</td></tr>
+        <tr><td>On-foot movement and gunplay</td><td>Started</td></tr>
+        <tr><td>Roles, skills and outfits</td><td>Started</td></tr>
+        <tr><td>Sector map</td><td>Started</td></tr>
+        <tr><td>Sound</td><td>Started</td></tr>
+        <tr><td>High-definition and 3D presentation</td><td>Started</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Roadmap</h2>
+    <div class="phases">
+      <div class="phase">
+        <span class="tag done">Phase 1 · Done</span>
+        <h3>Foundations</h3>
+        <p>The simulation kernel, the window and rendering platform, the pixel-art pipeline, and the first faction ships.</p>
+      </div>
+      <div class="phase">
+        <span class="tag wip">Phase 2 · In progress</span>
+        <h3>Playable core</h3>
+        <ul>
+          <li>Crew AI, life support and the ship as a living space.</li>
+          <li>Tactical combat: flux, shields, boarding and captured ships.</li>
+          <li>Building and damage: ships that lose parts in a fight.</li>
+          <li>Sector travel: jumping between systems and taking encounters.</li>
+        </ul>
+      </div>
+      <div class="phase">
+        <span class="tag next">Phase 3 · Next</span>
+        <h3>Content and polish</h3>
+        <ul>
+          <li>Finish the faction ships, outfits, suits and stations.</li>
+          <li>Story encounters and the faction storylines.</li>
+          <li>Sound design, music and the HD and 3D presentation.</li>
+          <li>Balance passes, tutorials and performance work.</li>
+        </ul>
+      </div>
+      <div class="phase">
+        <span class="tag next">Phase 4 · Next</span>
+        <h3>Early access, then full release</h3>
+        <ul>
+          <li>A public demo to gather feedback on combat and the ship builder.</li>
+          <li>An early access release, with updates based on what players report.</li>
+          <li>Full release with the complete storyline.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Targets</h2>
+    <p>These are targets we plan around. They will change as the work goes on, and we will say so here when they do.</p>
+    <table>
+      <thead>
+        <tr><th>Milestone</th><th>Target</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Public demo</td><td>To be confirmed</td></tr>
+        <tr><td>Early access</td><td>To be confirmed</td></tr>
+        <tr><td>Full release</td><td>To be confirmed</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Looking at other games</h2>
+    <p class="muted">Other studios' sites we use as references for layout, tone and how much detail to show.</p>
+    <div class="refs">
+      <!-- Add the reference sites here once chosen. -->
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Cinderhaven: Cradle of the Falling Suns · <a href="./">Home</a></div>
+</footer>
+
+</body>
+</html>
