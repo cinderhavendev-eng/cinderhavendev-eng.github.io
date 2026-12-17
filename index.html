@@ -50,6 +50,13 @@
   .card p { margin: 0; font-size: 15px; color: var(--dim); }
 
   footer { border-top: 1px solid var(--line); padding: 32px 0; color: var(--dim); font-size: 14px; text-align: center; }
+
+  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-top: 28px; }
+  figure { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+  figure img { display: block; width: 100%; height: auto; }
+  figcaption { padding: 14px 18px 16px; font-size: 14px; color: var(--dim); }
+  blockquote { margin: 18px 0; padding: 4px 0 4px 18px; border-left: 2px solid var(--ember); color: var(--ash); font-style: italic; max-width: 720px; }
+  blockquote cite { display: block; margin-top: 6px; font-style: normal; font-size: 13px; color: var(--dim); }
 </style>
 </head>
 <body>
@@ -111,6 +118,63 @@
         <p>An old Earth AI still following its last order: survey and prepare the Cradle for colonists who never came.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Inside the game</h2>
+    <p>Fleet actions happen in real time. Every ship shows its range, its shields and its fire, and you choose when to close in and when to break away.</p>
+    <div class="shots">
+      <figure>
+        <img src="media/hail.jpg" alt="An incoming transmission from a Freehold militia ship, with choices for the player" loading="lazy">
+        <figcaption>Incoming transmissions. Each faction hails you in its own voice and offers its own deals, and the choice of answer changes what happens next.</figcaption>
+      </figure>
+      <figure>
+        <img src="media/combat.jpg" alt="Ships in combat, with range readouts and thruster flares" loading="lazy">
+        <figcaption>Fleet combat. Range readouts, thruster flares and weapon tracers, with the fight shown from the captain's view.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Ships from the factions</h2>
+    <p>Ships are built from blocks you can see. Every hull is a grid of rooms, decks, guns and crew spaces, and damage takes out the blocks it hits.</p>
+    <div class="shots">
+      <figure>
+        <img src="media/hollis-hulls.jpg" alt="A set of Hollis Protectorate hull designs laid out as block grids" loading="lazy">
+        <figcaption>Hollis hulls, drawn as block grids. Built for hauling fuel and salvage, with long spines and bulky cargo rooms.</figcaption>
+      </figure>
+      <figure>
+        <img src="media/axion-hulls.jpg" alt="A set of Axion corporate hull designs in grey and teal" loading="lazy">
+        <figcaption>Axion hulls, built from the same block system but bent into sharper, more corporate silhouettes.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>From the development notes</h2>
+    <p>A few decisions shaped how the game feels. These are taken from the development notes, not from marketing.</p>
+    <blockquote>
+      Every weapon needs its own job and its own look when it fires, not just a bigger number.
+      <cite>Design note: weapons</cite>
+    </blockquote>
+    <blockquote>
+      The interface stays compact and round-cornered, with see-through panels. Blocky boxes don't fit the look.
+      <cite>Design note: HUD</cite>
+    </blockquote>
+    <blockquote>
+      Battles open paused in fleet command, and later orders go live. Players set the plan before anything moves.
+      <cite>Design note: battle orders</cite>
+    </blockquote>
+    <blockquote>
+      Destroyed blocks are scrapped. A ship can only be rebuilt from parts it has already learned or salvaged.
+      <cite>Design note: scrapped blocks</cite>
+    </blockquote>
   </div>
 </section>
 
