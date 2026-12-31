@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="News and updates from Cinderhaven: Cradle of the Falling Suns.">
+<title>News · Cinderhaven</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  h1, h2, h3, .eyebrow { font-family: "Cinzel", Georgia, serif; }
+  :root {
+    --bg: #0d0b0a;
+    --panel: rgba(28, 22, 18, 0.72);
+    --line: rgba(230, 150, 80, 0.28);
+    --ember: #e8894a;
+    --ash: #d9cfc4;
+    --dim: #948a80;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ash);
+    font-family: "Segoe UI", system-ui, sans-serif; line-height: 1.6; }
+  a { color: var(--ember); }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+  nav { border-bottom: 1px solid var(--line); padding: 18px 0; }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; }
+  nav .brand { color: #f4ece3; text-decoration: none; font-weight: 600; letter-spacing: 0.02em; }
+  nav .links a { margin-left: 18px; color: var(--dim); text-decoration: none; font-size: 15px; }
+  nav .links a.current { color: var(--ember); }
+
+  header.intro { padding: 72px 0 40px; }
+  .eyebrow { letter-spacing: 0.3em; text-transform: uppercase; color: var(--ember); font-size: 13px; }
+  h1 { font-size: clamp(36px, 6vw, 60px); margin: 10px 0 12px; color: #f4ece3; font-weight: 700; }
+  .lede { font-size: 19px; color: var(--ash); max-width: 720px; }
+
+  section { padding: 32px 0; border-top: 1px solid var(--line); }
+  .post { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 20px 24px; margin-bottom: 16px; }
+  .post .date { color: var(--ember); font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; }
+  .post h2 { font-size: 22px; color: #f4ece3; margin: 6px 0 8px; font-weight: 600; }
+  .post p, .post li { font-size: 16px; color: var(--ash); }
+  .post ul { margin: 0; padding-left: 20px; }
+  .post li { margin-bottom: 6px; }
+  .post p { margin: 0; max-width: 760px; }
+  .video { margin-top: 14px; border-radius: 15px; overflow: hidden; }
+  .video video { display: block; width: 100%; background: #000; border-radius: 15px; }
+  footer { border-top: 1px solid var(--line); padding: 32px 0; color: var(--dim); font-size: 14px; text-align: center; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="./">Cinderhaven</a>
+    <div class="links">
+      <a href="./">Home</a>
+      <a href="plan.html">Game plan</a>
+      <a class="current" href="news.html">News</a>
+    </div>
+  </div>
+</nav>
+
+<header class="intro">
+  <div class="wrap">
+    <div class="eyebrow">News</div>
+    <h1>Posts and updates</h1>
+    <p class="lede">What we have been building, and where to talk about it with us.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="post">
+      <div class="date">December 2026</div>
+      <h2>Join the Discord</h2>
+      <p>Talk with the developers, share what you find, and see updates first: <a href="https://discord.gg/VznZsN4Sv">discord.gg/VznZsN4Sv</a></p>
+    </div>
+
+    <div class="post">
+      <div class="date">December 2026</div>
+      <h2>New trailer</h2>
+      <p>A 76-second trailer filmed in the game, with the new darker lighting.</p>
+      <div class="video">
+        <video controls preload="metadata" playsinline>
+          <source src="media/trailer-2026-12-29.mp4" type="video/mp4">
+          Your browser can't play this video.
+        </video>
+      </div>
+    </div>
+
+    <div class="post">
+      <div class="date">December 2026</div>
+      <h2>Recent work</h2>
+      <ul>
+        <li>20 home screen backgrounds and 20 loading screens, each start showing a different one, with no repeats until all have been seen.</li>
+        <li>Ringed giant background fixed: the ring gap and shadow are smooth now, not blocky.</li>
+        <li>Backgrounds drift slowly, so they still look right after hours on the menu.</li>
+        <li>Lore: the cause of the Cradle's break is left a mystery, and each faction holds its own theory about it.</li>
+        <li>Lore: the Ferment, a slow infection that feeds on the dead, with a roster of seven creatures and a rare engulfed ship called the Sexton.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Cinderhaven: Cradle of the Falling Suns · <a href="./">Home</a> · <a href="plan.html">Game plan</a></div>
+</footer>
+
+</body>
+</html>
