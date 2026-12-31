@@ -49,6 +49,18 @@
   .navlinks a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: -2px; height: 1px; background: var(--ember); transition: right .35s var(--ease); }
   .navlinks a:hover { color: var(--bone); }
   .navlinks a:hover::after { right: 0; }
+  .factions .card { cursor: pointer; }
+  .factions .card:hover { border-color: var(--ember); }
+  dialog.fdlg { background: #15110e; color: var(--ash); border: 1px solid var(--line); border-radius: 18px;
+    max-width: 640px; width: 92%; padding: 0; }
+  dialog.fdlg::backdrop { background: rgba(0, 0, 0, .72); }
+  .fd-in { padding: 26px 28px; position: relative; }
+  .fd-x { position: absolute; top: 10px; right: 14px; background: none; border: 0; color: var(--dim); font-size: 28px; cursor: pointer; }
+  .fd-name { font-family: "Cinzel", Georgia, serif; font-size: 24px; color: #f4ece3; margin-bottom: 10px; }
+  .fd-text { font-size: 16px; line-height: 1.6; margin: 0 0 14px; }
+  .fd-ships { font-size: 15px; color: var(--dim); }
+  .fd-ships b { color: var(--ember); font-weight: 600; }
+  .fd-img { display: block; width: 100%; margin-top: 16px; border-radius: 12px; }
   .navlinks a.active { color: var(--bone); }
   .navlinks a.active::after { right: 0; }
   @media (max-width: 640px) { .navlinks a:not(.keep) { display: none; } }
@@ -387,6 +399,16 @@
   </div>
 </section>
 
+<dialog id="fdlg" class="fdlg">
+  <div class="fd-in">
+    <button class="fd-x" id="fdClose" aria-label="Close">&times;</button>
+    <div class="fd-name" id="fdName"></div>
+    <p class="fd-text" id="fdText"></p>
+    <div class="fd-ships" id="fdShips"></div>
+    <img class="fd-img" id="fdImg" alt="" hidden>
+  </div>
+</dialog>
+
 <section id="tactical">
   <div class="wrap split">
     <figure class="tile always" style="margin:0" data-reveal="left">
@@ -588,6 +610,32 @@
   function onScroll() { topbar.classList.toggle('scrolled', window.scrollY > 40); }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+
+  // Faction cards open a panel with more on the faction.
+  var FD = {
+    concordat: { name: "The Concordat", text: "Independent worlds bound by an old founding pact. They are a strong power because they still hold old pre-break technology.", ships: null, img: "media/detail-concordat-hollis.jpg" },
+    sanctum: { name: "Sanctum Silentium", text: "A church that believes Earth became corrupt, so God severed the faithful to save them. God has been silent since the break, and the silence is a trial, broken only by faith and sacrifice. Its Gladius Silentii, the elite protectors, have their vocal cords removed when they join.", ships: "<b>Hulls:</b> Cathedral, Psalter, Requiem and Vesper.", img: null },
+    axion: { name: "Axion", text: "Many corporations working together while always competing for the technological lead. Ruthless toward anyone who gets in the way, without being cartoon villains. Their ships look built like instruments: slim needle hulls, outriggers and long sensor booms.", ships: "<b>Ships:</b> Probe survey courier, Vector interceptor, Cipher electronic frigate, Iteration frigate, Patent gunboat, Benchmark recon destroyer, Paradigm trimaran destroyer, Array light carrier, Synthesis light cruiser, Prototype heavy cruiser, Consortium carrier, Monopoly battlecruiser and the Paramount flagship.", img: "media/axion-hulls.jpg" },
+    hollis: { name: "The Hollis Protectorate", text: "The fuel and salvage power. Its crown jewel is Harriman's Deep, a gas giant whose thick, deep clouds are harvested for fuel.", ships: null, img: "media/hollis-hulls.jpg" },
+    corsair: { name: "The Corsair Compact", text: "A pact of pirate warlords. Kill the head of it and the Compact breaks, and the pirates turn on each other as well as everyone else. It can re-form later under a new warlord.", ships: null, img: null },
+    terran: { name: "The Terran Authority", text: "An old pre-break Earth AI still acting on Earth's last order: survey and prepare the Cradle for colonists who never arrived. Its ships are fully automated, with weak hulls and heavy firepower. Motherships build more ships, so the faction does not die off.", ships: null, img: "media/ta-hulls.jpg" }
+  };
+  var fdlg = document.getElementById('fdlg');
+  function openFaction(key) {
+    var f = FD[key];
+    if (!f) return;
+    document.getElementById('fdName').textContent = f.name;
+    document.getElementById('fdText').textContent = f.text;
+    document.getElementById('fdShips').innerHTML = f.ships || '';
+    var img = document.getElementById('fdImg');
+    if (f.img) { img.src = f.img; img.hidden = false; } else { img.removeAttribute('src'); img.hidden = true; }
+    fdlg.showModal();
+  }
+  document.querySelectorAll('.factions .card[data-f]').forEach(function (card) {
+    card.addEventListener('click', function () { openFaction(card.getAttribute('data-f')); });
+  });
+  document.getElementById('fdClose').addEventListener('click', function () { fdlg.close(); });
+  fdlg.addEventListener('click', function (e) { if (e.target === fdlg) fdlg.close(); });
 
   // Light up the nav link for the section being read.
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('.navlinks a[href^="#"]'));
